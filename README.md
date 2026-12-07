@@ -54,13 +54,7 @@ cd AMSWebApi-Solution
 
 ### 2. Set up the database
 
-The repository includes a SQL Server backup, `Assets_DB.bak`. Restore it to create the `Assets_DB` database, for example in SSMS: right-click **Databases > Restore Database > Device**, choose `Assets_DB.bak`, and restore. Alternatively use T-SQL, adjusting the path and, if needed, the logical file names (check them with `RESTORE FILELISTONLY`):
-
-```sql
-RESTORE DATABASE Assets_DB FROM DISK = N'C:\path\to\Assets_DB.bak' WITH REPLACE;
-```
-
-The backup is expected to contain the application's tables and the `sp_GetAssetsByName` stored procedure. The repository has no EF migrations, so the database is not created by the application.
+The repository does not include a database script or a database backup, so the `Assets_DB` database has to be created by hand. The data model was generated from an existing database (database first); see `AMSWebApi/Models/AssetsDbContext.cs` for the tables and columns the API expects. The `/api/Assets/sp-search` endpoint also needs a stored procedure named `sp_GetAssetsByName`. The repository has no EF migrations, so the database is not created by the application.
 
 ### 3. Configure settings
 
