@@ -84,7 +84,9 @@ In the Development environment Swagger UI is served at `/swagger`. The launch pr
 
 ## Screenshots
 
-_Screenshots coming soon._
+Swagger UI listing the Assets and Logins endpoints:
+
+![Swagger UI showing the Assets and Logins endpoints](docs/screenshots/swagger.png)
 
 ## Known limitations
 
